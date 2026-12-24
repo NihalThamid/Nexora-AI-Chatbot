@@ -27,7 +27,7 @@ Grant the Cloud Run runtime service account only:
 
 ## 3. Exact `gcloud run deploy` Command
 
-Replace `YOUR_RUNTIME_SQL_USER` and `https://your-wordpress-site.com` before executing:
+Replace `YOUR_EXISTING_POSTGRES_USER` and `https://nihalthamid.github.io` before executing:
 
 ```bash
 gcloud run deploy nexora-ai-backend \
@@ -44,13 +44,13 @@ gcloud run deploy nexora-ai-backend \
   --min-instances 0 \
   --max-instances 5 \
   --add-cloudsql-instances="inspiring-strategy-pwpgt:asia-south1:ai-studio-200f74e9" \
-  --set-env-vars="NODE_ENV=production,NEXORA_DISABLE_LEGACY_API=true,NEXORA_WP_DEFAULT_MODEL=gemini-3.5-flash-lite,NEXORA_GEMINI_FALLBACK_MODELS=gemini-3.5-flash-lite,gemini-helium,gemini-4-hydrogen,SQL_HOST=/cloudsql/inspiring-strategy-pwpgt:asia-south1:ai-studio-200f74e9,SQL_DB_NAME=cloud_sql_development_database,SQL_USER=YOUR_RUNTIME_SQL_USER,ALLOWED_ORIGINS=https://your-wordpress-site.com" \
+  --set-env-vars="NODE_ENV=production,NEXORA_API_ONLY=true,NEXORA_DISABLE_LEGACY_API=true,NEXORA_WP_DEFAULT_MODEL=gemini-3.5-flash-lite,NEXORA_GEMINI_FALLBACK_MODELS=gemini-3.5-flash-lite,gemini-helium,gemini-4-hydrogen,SQL_HOST=/cloudsql/inspiring-strategy-pwpgt:asia-south1:ai-studio-200f74e9,SQL_DB_NAME=cloud_sql_development_database,SQL_USER=YOUR_RUNTIME_SQL_USER,ALLOWED_ORIGINS=https://your-wordpress-site.com" \
   --set-secrets="GEMINI_API_KEY=GEMINI_API_KEY:latest,NEXORA_JWT_SECRET=NEXORA_JWT_SECRET:latest,NEXORA_REFRESH_SECRET=NEXORA_REFRESH_SECRET:latest,NEXORA_WEBHOOK_SECRET=NEXORA_WEBHOOK_SECRET:latest,SQL_PASSWORD=SQL_PASSWORD:latest"
 ```
 
 > **Note on `ALLOWED_ORIGINS` / `--set-env-vars` escaping:** Because `NEXORA_GEMINI_FALLBACK_MODELS` contains commas, use Cloud Run's delimiter syntax `^@^` if passing multiple comma-separated values:
 > ```bash
-> --set-env-vars="^@^NODE_ENV=production@NEXORA_DISABLE_LEGACY_API=true@NEXORA_WP_DEFAULT_MODEL=gemini-3.5-flash-lite@NEXORA_GEMINI_FALLBACK_MODELS=gemini-3.5-flash-lite,gemini-helium,gemini-4-hydrogen@SQL_HOST=/cloudsql/inspiring-strategy-pwpgt:asia-south1:ai-studio-200f74e9@SQL_DB_NAME=cloud_sql_development_database@SQL_USER=YOUR_RUNTIME_SQL_USER@ALLOWED_ORIGINS=https://your-wordpress-site.com"
+> --set-env-vars="^@^NODE_ENV=production@NEXORA_API_ONLY=true@NEXORA_DISABLE_LEGACY_API=true@NEXORA_WP_DEFAULT_MODEL=gemini-3.5-flash-lite@NEXORA_GEMINI_FALLBACK_MODELS=gemini-3.5-flash-lite,gemini-helium,gemini-4-hydrogen@SQL_HOST=/cloudsql/inspiring-strategy-pwpgt:asia-south1:ai-studio-200f74e9@SQL_DB_NAME=cloud_sql_development_database@SQL_USER=YOUR_RUNTIME_SQL_USER@ALLOWED_ORIGINS=https://your-wordpress-site.com"
 > ```
 
 ## 4. Impact on Existing Resources
