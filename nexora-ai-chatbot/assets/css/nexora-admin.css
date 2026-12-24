@@ -1,0 +1,10 @@
+.nexora-admin-wrap {
+  max-width: 1280px;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  color: #24212b;
+}
+
+.nexora-tagline {
+  color: #77717f;
+  margin-top: 4px;
+}

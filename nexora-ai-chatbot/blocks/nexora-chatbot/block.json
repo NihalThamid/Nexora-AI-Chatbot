@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "nexora/chatbot",
+  "title": "Nexora AI Chatbot",
+  "category": "widgets",
+  "icon": "format-chat",
+  "description": "Embed the Nexora AI sales and support assistant inside any Gutenberg layout.",
+  "attributes": {
+    "mode": {
+      "type": "string",
+      "default": "inline"
+    }
+  },
+  "render": "file:./render.php"
+}
