@@ -101,7 +101,10 @@ export async function createApp(options: CreateAppOptions = {}): Promise<Express
 }
 
 async function startServer() {
-  const app = await createApp({ withFrontend: true });
+  // Dedicated Cloud Run backend must not serve the dashboard SPA. Keep the existing
+  // combined dashboard/API behavior as the default for current deployments.
+  const apiOnly = process.env.NEXORA_API_ONLY === 'true';
+  const app = await createApp({ withFrontend: !apiOnly });
   const server = app.listen(PORT, '0.0.0.0', () => {
     structuredLog('INFO', 'server_started', {
       port: PORT,
